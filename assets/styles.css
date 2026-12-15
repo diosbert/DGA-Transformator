@@ -1,0 +1,838 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Roboto:wght@400;500;700;900&display=swap");
+
+:root {
+  --font-ui: "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-num: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Default UI, Navigasi & Identitas: Roboto */
+html,
+body,
+[class*="css"],
+.stApp {
+  font-family: var(--font-ui) !important;
+}
+
+/* Latar Utama Bersih */
+.stApp {
+  background-color: #f4f9fb;
+  color: #0f2d38;
+}
+.block-container {
+  padding: 1.4rem 2.2rem 2.2rem 2.2rem !important;
+  max-width: 1400px;
+}
+/* Hilangkan celah kosong dari container <style> agar judul halaman sejajar sempurna dengan sidebar */
+div[data-testid="stElementContainer"]:has(> div > div > style),
+div.element-container:has(style) {
+  display: none !important;
+}
+
+/* Sembunyikan elemen bawaan Streamlit untuk publikasi */
+#MainMenu {
+  visibility: hidden;
+}
+footer {
+  visibility: hidden;
+}
+.stDeployButton,
+div[data-testid="stAppDeployButton"],
+div[data-testid="stDecoration"],
+div[data-testid="stStatusWidget"] {
+  display: none !important;
+}
+header[data-testid="stHeader"],
+header[data-testid="stHeader"] > div {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
+header[data-testid="stHeader"] button {
+  pointer-events: auto !important;
+}
+
+/* ======================================================
+       UTILITAS TIPOGRAFI (INTER TABULAR & JETBRAINS MONO)
+       ====================================================== */
+.num-inter {
+  font-family: var(--font-num) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-feature-settings:
+    "tnum" 1,
+    "cv05" 1;
+}
+.mono-code {
+  font-family: var(--font-mono) !important;
+  letter-spacing: 0.02em;
+}
+.code-tag {
+  font-family: var(--font-mono) !important;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: #e7f6f9;
+  color: #125d72;
+  border: 1px solid #c5e3eb;
+  padding: 2px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+
+/* Tabel Data & Input Angka: Inter + Tabular Nums */
+div[data-testid="stDataFrame"],
+div[data-testid="stDataFrame"] *,
+div[data-testid="stTable"],
+div[data-testid="stTable"] table,
+div[data-testid="stTable"] th,
+div[data-testid="stTable"] td {
+  font-family: var(--font-num) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+div[data-testid="stNumberInput"] input {
+  font-family: var(--font-num) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 600 !important;
+}
+
+/* Tabel HTML Kustom Dashboard (100% Presisi 3 Font) */
+.dga-table-wrap {
+  background: #ffffff;
+  border: 1px solid #e2ecef;
+  border-radius: 14px;
+  overflow-x: auto;
+  box-shadow: 0 4px 16px rgba(18, 93, 114, 0.04);
+  margin-bottom: 12px;
+}
+.dga-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+.dga-table thead th {
+  font-family: var(--font-ui) !important;
+  background: #f0f8fa;
+  color: #125d72;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 10px 10px;
+  text-align: left;
+  border-bottom: 1.5px solid #dcebf0;
+  white-space: nowrap;
+}
+.dga-table thead th.col-num {
+  text-align: right;
+}
+.dga-table tbody td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #eef5f7;
+  color: #0f2d38;
+  vertical-align: middle;
+}
+.dga-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.dga-table tbody tr:hover td {
+  background-color: #f8fcfd;
+}
+.dga-table td.cell-label {
+  font-family: var(--font-ui) !important;
+  font-weight: 500;
+  color: #163b47;
+}
+.dga-table td.cell-num {
+  font-family: var(--font-num) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-feature-settings: "tnum" 1;
+  text-align: right;
+  font-weight: 600;
+  color: #0f2d38;
+  white-space: nowrap;
+}
+.dga-table td.cell-lim {
+  font-family: var(--font-num) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-feature-settings: "tnum" 1;
+  text-align: right;
+  color: #5b7c87;
+  white-space: nowrap;
+}
+.dga-table td.cell-code {
+  font-family: var(--font-mono) !important;
+  font-weight: 700;
+  color: #125d72;
+  white-space: nowrap;
+}
+.table-status-badge {
+  font-family: var(--font-mono) !important;
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+/* ======================================================
+       SIDEBAR DEEP TEAL (IDENTITAS & NAVIGASI: ROBOTO)
+       ====================================================== */
+section[data-testid="stSidebar"],
+section[data-testid="stSidebar"] > div:first-child {
+  background: linear-gradient(180deg, #125d72 0%, #0b3c4b 100%) !important;
+  border-right: 1px solid #09303d;
+  font-family: var(--font-ui) !important;
+}
+section[data-testid="stSidebar"] > div,
+section[data-testid="stSidebar"] > div:first-child {
+  padding-top: 0 !important;
+}
+/* Buat header bawaan sidebar melayang di kanan atas agar logo & judul naik sejajar dengan judul Dashboard */
+div[data-testid="stSidebarHeader"] {
+  position: absolute !important;
+  top: 0.45rem !important;
+  right: 0.45rem !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  z-index: 10 !important;
+}
+div[data-testid="stSidebarUserContent"] {
+  padding-top: 1.4rem !important;
+}
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] .stMarkdown p,
+section[data-testid="stSidebar"] .stCaption,
+section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+  font-family: var(--font-ui) !important;
+  color: #e7f6f9 !important;
+  font-size: 0.86rem !important;
+}
+section[data-testid="stSidebar"] hr {
+  border-color: rgba(231, 246, 249, 0.2) !important;
+  margin: 0.9rem 0 !important;
+}
+
+/* Brand Header Sidebar (Roboto) */
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 28px 14px 4px;
+  margin-top: 0;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(231, 246, 249, 0.22);
+  font-family: var(--font-ui) !important;
+}
+.app-brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #efe62f;
+  color: #125d72;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+.app-brand-title {
+  font-family: var(--font-ui) !important;
+  color: #ffffff;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+.app-brand-sub {
+  font-family: var(--font-ui) !important;
+  color: #cceaf0;
+  font-size: 0.8rem;
+  font-weight: 400;
+  margin-top: 2px;
+}
+.nav-section-label {
+  font-family: var(--font-ui) !important;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #fef08a;
+  text-transform: uppercase;
+  margin: 12px 0 8px 2px;
+}
+
+/* Menu Navigasi Radio Sidebar (Roboto) */
+section[data-testid="stSidebar"] div[role="radiogroup"] {
+  gap: 5px;
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label {
+  background: rgba(8, 47, 59, 0.35);
+  border-radius: 10px;
+  padding: 9px 12px !important;
+  margin: 0 !important;
+  transition: all 0.15s ease;
+  border: 1px solid rgba(231, 246, 249, 0.08);
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
+  background: rgba(20, 162, 186, 0.3) !important;
+  border-color: rgba(20, 162, 186, 0.6) !important;
+}
+section[data-testid="stSidebar"]
+  div[role="radiogroup"]
+  > label[data-checked="true"],
+section[data-testid="stSidebar"]
+  div[role="radiogroup"]
+  > label:has(input:checked) {
+  background: #082f3b !important;
+  border: 1.5px solid #efe62f !important;
+}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label p {
+  font-family: var(--font-ui) !important;
+  font-weight: 500 !important;
+  font-size: 0.94rem !important;
+  color: #e7f6f9 !important;
+}
+section[data-testid="stSidebar"]
+  div[role="radiogroup"]
+  > label:has(input:checked)
+  p {
+  font-weight: 700 !important;
+  color: #fef08a !important;
+}
+
+/* Selectbox, Text Input & Number Input di Sidebar */
+section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
+  background-color: #082f3b !important;
+  border: 1.5px solid #14a2ba !important;
+  border-radius: 10px !important;
+  color: #ffffff !important;
+}
+section[data-testid="stSidebar"] div[data-baseweb="select"] span,
+section[data-testid="stSidebar"] div[data-baseweb="select"] div,
+section[data-testid="stSidebar"] div[data-baseweb="select"] input {
+  font-family: var(--font-ui) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-size: 0.88rem !important;
+}
+section[data-testid="stSidebar"] div[data-baseweb="input"],
+section[data-testid="stSidebar"] div[data-baseweb="base-input"] {
+  background-color: #082f3b !important;
+  border: 1px solid #14a2ba !important;
+  border-radius: 10px !important;
+}
+section[data-testid="stSidebar"] input {
+  background-color: #082f3b !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-size: 0.9rem !important;
+}
+section[data-testid="stSidebar"] div[data-testid="stNumberInput"] input {
+  font-family: var(--font-num) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+section[data-testid="stSidebar"] button[data-testid="stNumberInputStepDown"],
+section[data-testid="stSidebar"] button[data-testid="stNumberInputStepUp"] {
+  background-color: #125d72 !important;
+  color: #ffffff !important;
+  border-left: 1px solid rgba(20, 162, 186, 0.5) !important;
+}
+section[data-testid="stSidebar"]
+  button[data-testid="stNumberInputStepDown"]:hover,
+section[data-testid="stSidebar"]
+  button[data-testid="stNumberInputStepUp"]:hover {
+  background-color: #14a2ba !important;
+}
+section[data-testid="stSidebar"] svg {
+  fill: #efe62f !important;
+  color: #efe62f !important;
+}
+
+/* Expander di Sidebar */
+section[data-testid="stSidebar"] [data-testid="stExpander"],
+section[data-testid="stSidebar"] details {
+  background-color: #093542 !important;
+  border: 1.5px solid #14a2ba !important;
+  border-radius: 12px !important;
+}
+section[data-testid="stSidebar"] [data-testid="stExpander"] summary,
+section[data-testid="stSidebar"] details > summary {
+  font-family: var(--font-ui) !important;
+  background-color: #093542 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  border-radius: 10px !important;
+}
+section[data-testid="stSidebar"] details > summary:hover {
+  background-color: #0e4a5b !important;
+  color: #fef08a !important;
+}
+
+/* ======================================================
+       DROPDOWN POPOVER & SELECTBOX UTAMA
+       ====================================================== */
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] > div,
+ul[data-baseweb="menu"],
+ul[role="listbox"] {
+  background-color: #0b3c4b !important;
+  border: 1.5px solid #14a2ba !important;
+  border-radius: 10px !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 26px rgba(8, 47, 59, 0.35) !important;
+}
+ul[role="listbox"] li,
+li[role="option"] {
+  font-family: var(--font-ui) !important;
+  background-color: #0b3c4b !important;
+  color: #e7f6f9 !important;
+  font-weight: 500 !important;
+  font-size: 0.88rem !important;
+}
+ul[role="listbox"] li:hover,
+li[role="option"]:hover {
+  background-color: #14a2ba !important;
+  color: #ffffff !important;
+}
+li[role="option"][aria-selected="true"] {
+  background-color: #125d72 !important;
+  color: #fef08a !important;
+  font-weight: 700 !important;
+}
+
+/* Selectbox & Multiselect pada Area Utama */
+div[data-testid="stMain"] div[data-baseweb="select"] > div {
+  background-color: #125d72 !important;
+  border: 1.5px solid #14a2ba !important;
+  border-radius: 10px !important;
+  color: #ffffff !important;
+}
+div[data-testid="stMain"] div[data-baseweb="select"] span,
+div[data-testid="stMain"] div[data-baseweb="select"] div,
+div[data-testid="stMain"] div[data-baseweb="select"] input {
+  font-family: var(--font-ui) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-size: 0.9rem !important;
+}
+div[data-testid="stMain"] div[data-baseweb="select"] svg {
+  fill: #efe62f !important;
+}
+span[data-baseweb="tag"] {
+  background-color: #14a2ba !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+
+/* ======================================================
+       TOP HEADER BAR (JUDUL: ROBOTO | STATUS & TIMESTAMP: JETBRAINS MONO)
+       ====================================================== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2ecef;
+}
+.page-title {
+  font-family: var(--font-ui) !important;
+  font-size: 1.85rem !important;
+  font-weight: 900;
+  color: #125d72;
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.page-sub {
+  font-family: var(--font-ui) !important;
+  font-size: 0.95rem;
+  color: #52717c;
+  margin: 4px 0 0 0;
+  font-weight: 500;
+}
+.top-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pill-time {
+  font-family: var(--font-mono) !important;
+  background: #eaf4f7;
+  border: 1px solid #cfe3ea;
+  color: #3a5d69;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.77rem;
+  font-weight: 600;
+}
+.pill-neutral {
+  font-family: var(--font-ui) !important;
+  background: #ffffff;
+  border: 1px solid #d4e3e8;
+  color: #125d72;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.pill-status {
+  font-family: var(--font-mono) !important;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 0.83rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+/* 4 Warna Parameter Kondisi + Status Standby */
+.st-normal {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1.5px solid #16a34a;
+}
+.st-waspada {
+  background: #fef9c3;
+  color: #a16207;
+  border: 1.5px solid #eab308;
+}
+.st-gangguan {
+  background: #ffedd5;
+  color: #c2410c;
+  border: 1.5px solid #f97316;
+}
+.st-kritis {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1.5px solid #dc2626;
+}
+.st-standby {
+  background: #e7f6f9;
+  color: #125d72;
+  border: 1.5px solid #14a2ba;
+}
+
+/* Hero Card Diagnosis Utama (Status & Kode: JetBrains Mono | Aksi: Roboto) */
+.hero-card {
+  background: linear-gradient(135deg, #125d72 0%, #0b3c4b 100%);
+  border-radius: 18px;
+  padding: 22px 24px;
+  color: #ffffff;
+  min-height: 184px;
+  box-shadow: 0 8px 22px rgba(18, 93, 114, 0.16);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hero-pill {
+  font-family: var(--font-mono) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(231, 246, 249, 0.28);
+  color: #ffffff;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  width: fit-content;
+  letter-spacing: 0.04em;
+}
+.hero-main {
+  font-family: var(--font-mono) !important;
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin: 10px 0 6px 0;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.hero-action {
+  font-family: var(--font-ui) !important;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #fef08a;
+  font-weight: 500;
+}
+
+/* Kartu KPI Putih (Judul Kartu: Roboto | Angka KPI: Inter Tabular) */
+.white-card {
+  background: #ffffff;
+  border: 1px solid #e2ecef;
+  border-radius: 18px;
+  padding: 22px 24px;
+  min-height: 184px;
+  box-shadow: 0 4px 16px rgba(18, 93, 114, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card-kicker {
+  font-family: var(--font-ui) !important;
+  font-size: 0.88rem;
+  color: #52717c;
+  font-weight: 700;
+}
+.card-big-num {
+  font-family: var(--font-num) !important;
+  font-size: 2.15rem;
+  font-weight: 800;
+  color: #0f2d38;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums !important;
+  font-feature-settings: "tnum" 1;
+  margin: 6px 0;
+}
+.card-unit {
+  font-family: var(--font-num) !important;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #6b8b96;
+}
+.card-meta {
+  font-family: var(--font-ui) !important;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #52717c;
+}
+.micro-bar-bg {
+  height: 7px;
+  width: 100%;
+  background: #e7f6f9;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.micro-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* Empty State Box saat input 0.0 semua */
+.empty-state-box {
+  background: #ffffff;
+  border: 1.5px dashed #b8d7e0;
+  border-radius: 16px;
+  padding: 36px 24px;
+  text-align: center;
+  margin: 14px 0 18px 0;
+}
+.empty-state-title {
+  font-family: var(--font-ui) !important;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #125d72;
+  margin-bottom: 6px;
+}
+.empty-state-sub {
+  font-family: var(--font-ui) !important;
+  font-size: 0.9rem;
+  color: #52717c;
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* Mini KPI Card (Label: Roboto | Nilai: Inter Tabular) */
+.mini-card {
+  background: #ffffff;
+  border: 1px solid #e2ecef;
+  border-top: 4px solid #14a2ba;
+  border-radius: 14px;
+  padding: 15px 18px;
+  box-shadow: 0 3px 12px rgba(18, 93, 114, 0.04);
+}
+.mini-label {
+  font-family: var(--font-ui) !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #52717c;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.mini-val {
+  font-family: var(--font-num) !important;
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #125d72;
+  font-variant-numeric: tabular-nums !important;
+  font-feature-settings: "tnum" 1;
+  margin-top: 4px;
+}
+.mini-sub {
+  font-family: var(--font-num) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 0.82rem;
+  color: #63828d;
+  margin-top: 2px;
+}
+
+/* Panel Header: Roboto */
+.panel-header {
+  font-family: var(--font-ui) !important;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #125d72;
+  margin: 10px 0 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Ratio Strip: Angka & Rasio dengan Inter Tabular */
+.ratio-strip {
+  font-family: var(--font-num) !important;
+  font-variant-numeric: tabular-nums !important;
+  background: #ffffff;
+  border: 1px solid #e2ecef;
+  border-radius: 14px;
+  padding: 13px 18px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.88rem;
+  color: #125d72;
+  margin-top: 8px;
+}
+
+/* Tabs Area Utama: Roboto */
+button[data-baseweb="tab"] p {
+  font-family: var(--font-ui) !important;
+  font-size: 0.94rem !important;
+  font-weight: 700 !important;
+}
+
+/* Tombol Download: Roboto */
+.stDownloadButton > button {
+  font-family: var(--font-ui) !important;
+  background-color: #125d72 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  font-size: 0.88rem !important;
+  padding: 0.52rem 1.15rem !important;
+}
+.stDownloadButton > button:hover {
+  background-color: #14a2ba !important;
+}
+
+/* ======================================================
+       EXPANDER AREA UTAMA & PANDUAN MEMBACA HASIL
+       ====================================================== */
+div[data-testid="stMain"] [data-testid="stExpander"],
+div[data-testid="stMain"] details {
+  background-color: #ffffff !important;
+  border: 1px solid #d5e6ec !important;
+  border-radius: 14px !important;
+  box-shadow: 0 3px 12px rgba(18, 93, 114, 0.04) !important;
+  margin-top: 12px;
+}
+div[data-testid="stMain"] [data-testid="stExpander"] summary,
+div[data-testid="stMain"] details > summary {
+  font-family: var(--font-ui) !important;
+  color: #125d72 !important;
+  font-weight: 700 !important;
+  font-size: 0.94rem !important;
+  padding: 0.65rem 1rem !important;
+}
+div[data-testid="stMain"] details > summary:hover {
+  color: #14a2ba !important;
+}
+.guide-section-title {
+  font-family: var(--font-ui) !important;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #125d72;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 8px 0 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.guide-item {
+  background: #f8fcfd;
+  border: 1px solid #e1eff3;
+  border-radius: 11px;
+  padding: 11px 13px;
+}
+.guide-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.guide-code {
+  font-family: var(--font-mono) !important;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #125d72;
+  background: #e3f4f8;
+  border: 1px solid #c0e0e9;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.guide-gas {
+  font-family: var(--font-mono) !important;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #52717c;
+}
+.guide-title {
+  font-family: var(--font-ui) !important;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0f2d38;
+  margin-bottom: 3px;
+}
+.guide-desc {
+  font-family: var(--font-ui) !important;
+  font-size: 0.8rem;
+  color: #52717c;
+  line-height: 1.45;
+}
+.guide-status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.guide-status-card {
+  border-radius: 11px;
+  padding: 10px 13px;
+  border: 1px solid #e1eff3;
+  background: #ffffff;
+}
+.guide-note {
+  background: #eef7fa;
+  border-left: 4px solid #14a2ba;
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-family: var(--font-ui) !important;
+  font-size: 0.82rem;
+  color: #1c4452;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}

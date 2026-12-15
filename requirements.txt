@@ -1,0 +1,12 @@
+streamlit
+pandas
+numpy
+scipy
+networkx
+scikit-learn==1.6.1
+imbalanced-learn==0.13.0
+scikit-fuzzy>=0.5.0
+lightgbm
+xgboost
+joblib
+plotly
